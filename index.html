@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pong Game</title>
+<style>
+body {
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+canvas {
+    background: black;
+    border: 3px solid white;
+    max-width: 95%;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PONG GAME</h1>
+<h2 id="score">Player 1: 0 | Player 2: 0</h2>
+
+<canvas id="game" width="700" height="400"></canvas>
+
+<br>
+
+<button onclick="moveLeft(-1)">Left Up</button>
+<button onclick="moveLeft(1)">Left Down</button>
+<button onclick="moveRight(-1)">Right Up</button>
+<button onclick="moveRight(1)">Right Down</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let ballX = 350, ballY = 200;
+let dx = 4, dy = 3;
+
+let leftY = 160;
+let rightY = 160;
+
+let score1 = 0, score2 = 0;
+
+function moveLeft(direction) {
+    leftY += direction * 25;
+}
+
+function moveRight(direction) {
+    rightY += direction * 25;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, 700, 400);
+
+    ctx.fillStyle = "white";
+
+    ctx.fillRect(20, leftY, 12, 80);
+    ctx.fillRect(668, rightY, 12, 80);
+
+    ctx.beginPath();
+    ctx.arc(ballX, ballY, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.setLineDash([10, 10]);
+    ctx.beginPath();
+    ctx.moveTo(350, 0);
+    ctx.lineTo(350, 400);
+    ctx.strokeStyle = "white";
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ballX += dx;
+    ballY += dy;
+
+    if (ballY < 10 || ballY > 390) dy *= -1;
+
+    if (ballX < 42 && ballY > leftY && ballY < leftY + 80) dx *= -1;
+
+    if (ballX > 658 && ballY > rightY && ballY < rightY + 80) dx *= -1;
+
+    if (ballX < 0) {
+        score2++;
+        reset();
+    }
+
+    if (ballX > 700) {
+        score1++;
+        reset();
+    }
+
+    document.getElementById("score").innerText =
+        "Player 1: " + score1 + " | Player 2: " + score2;
+
+    requestAnimationFrame(draw);
+}
+
+function reset() {
+    ballX = 350;
+    ballY = 200;
+    dx = -dx;
+    dy = 3;
+}
+
+draw();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Pong Game</title>
+<style>
+body {
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+canvas {
+    background: black;
+    border: 3px solid white;
+    max-width: 95%;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PONG GAME</h1>
+<h2 id="score">Player 1: 0 | Player 2: 0</h2>
+
+<canvas id="game" width="700" height="400"></canvas>
+
+<br>
+
+<button onclick="moveLeft(-1)">Left Up</button>
+<button onclick="moveLeft(1)">Left Down</button>
+<button onclick="moveRight(-1)">Right Up</button>
+<button onclick="moveRight(1)">Right Down</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let ballX = 350, ballY = 200;
+let dx = 4, dy = 3;
+
+let leftY = 160;
+let rightY = 160;
+
+let score1 = 0, score2 = 0;
+
+function moveLeft(direction) {
+    leftY += direction * 25;
+}
+
+function moveRight(direction) {
+    rightY += direction * 25;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, 700, 400);
+
+    ctx.fillStyle = "white";
+
+    ctx.fillRect(20, leftY, 12, 80);
+    ctx.fillRect(668, rightY, 12, 80);
+
+    ctx.beginPath();
+    ctx.arc(ballX, ballY, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.setLineDash([10, 10]);
+    ctx.beginPath();
+    ctx.moveTo(350, 0);
+    ctx.lineTo(350, 400);
+    ctx.strokeStyle = "white";
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ballX += dx;
+    ballY += dy;
+
+    if (ballY < 10 || ballY > 390) dy *= -1;
+
+    if (ballX < 42 && ballY > leftY && ballY < leftY + 80) dx *= -1;
+
+    if (ballX > 658 && ballY > rightY && ballY < rightY + 80) dx *= -1;
+
+    if (ballX < 0) {
+        score2++;
+        reset();
+    }
+
+    if (ballX > 700) {
+        score1++;
+        reset();
+    }
+
+    document.getElementById("score").innerText =
+        "Player 1: " + score1 + " | Player 2: " + score2;
+
+    requestAnimationFrame(draw);
+}
+
+function reset() {
+    ballX = 350;
+    ballY = 200;
+    dx = -dx;
+    dy = 3;
+}
+
+draw();
+</script>
+
+</body>
+</html>
